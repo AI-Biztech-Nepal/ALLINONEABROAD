@@ -11,19 +11,20 @@ function renderLoginForm(?string $error = null): void
     <head>
       <meta charset="UTF-8"/>
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-      <title>Admin Login — ALL IN ONE ABROAD</title>
+      <title>Admin Login | ALL IN ONE ABROAD</title>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
       <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f3f4f6; }
+        body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f7f8fa; }
         .card { background: #fff; padding: 40px 36px; border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,0.1); width: 100%; max-width: 340px; }
         .logo { text-align: center; margin-bottom: 24px; line-height: 1; }
         .logo-top { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.18em; color: #6b7280; text-transform: uppercase; }
-        .logo-bottom { display: block; font-size: 22px; font-weight: 900; letter-spacing: 0.04em; color: #f97316; margin-top: 4px; }
-        h1 { font-size: 15px; font-weight: 700; color: #111827; text-align: center; margin-bottom: 22px; }
+        .logo-bottom { display: block; font-size: 22px; font-weight: 900; letter-spacing: 0.04em; color: #c0272d; margin-top: 4px; }
+        h1 { font-size: 15px; font-weight: 700; color: #14283a; text-align: center; margin-bottom: 22px; }
         input { width: 100%; padding: 11px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; margin-bottom: 14px; font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.2s; }
-        input:focus { border-color: #f97316; }
-        button { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #f97316; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; transition: background 0.15s; }
-        button:hover { background: #ea6c0a; }
+        input:focus { border-color: #c0272d; }
+        button { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #c0272d; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; transition: background 0.15s; }
+        button:hover { background: #9f1f25; }
         .error { background: #fef2f2; color: #dc2626; font-size: 12.5px; font-weight: 600; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; }
       </style>
     </head>
@@ -94,7 +95,7 @@ $todaysOrders = count(array_filter($orders, fn($o) => substr((string)$o['created
 $paymentBadgeColors = [
     'eSewa' => '#16a34a',
     'Khalti' => '#7c3aed',
-    'FonePay' => '#2563eb',
+    'FonePay' => '#2f6b9a',
     'Cash on Delivery (COD)' => '#6b7280',
 ];
 ?>
@@ -103,21 +104,22 @@ $paymentBadgeColors = [
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Orders Dashboard — ALL IN ONE ABROAD</title>
+  <title>Orders Dashboard | ALL IN ONE ABROAD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #111827; background: #f3f4f6; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #14283a; background: #f7f8fa; }
 
     .topbar { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 16px 28px; display: flex; align-items: center; gap: 16px; }
     .logo { line-height: 1; }
     .logo-top { display: block; font-size: 9px; font-weight: 800; letter-spacing: 0.18em; color: #6b7280; text-transform: uppercase; }
-    .logo-bottom { display: block; font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: #f97316; margin-top: 2px; }
+    .logo-bottom { display: block; font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: #c0272d; margin-top: 2px; }
     .topbar-title { font-size: 14px; font-weight: 600; color: #6b7280; padding-left: 16px; border-left: 1px solid #e5e7eb; }
     .nav-link { font-size: 13px; font-weight: 600; color: #6b7280; padding: 8px 14px; border-radius: 8px; border: 1.5px solid #e5e7eb; transition: background 0.15s; text-decoration: none; }
-    .nav-link:hover { background: #f3f4f6; }
-    .nav-link.active { background: #111827; color: #fff; border-color: #111827; }
+    .nav-link:hover { background: #edf1f5; }
+    .nav-link.active { background: #2f6b9a; color: #fff; border-color: #14283a; }
     .logout-link { margin-left: auto; font-size: 13px; font-weight: 600; color: #6b7280; padding: 8px 14px; border-radius: 8px; border: 1.5px solid #e5e7eb; transition: background 0.15s; text-decoration: none; }
-    .logout-link:hover { background: #f3f4f6; }
+    .logout-link:hover { background: #edf1f5; }
 
     .topbar-links { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
     .menu-btn { display: none; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; border: 1.5px solid #e5e7eb; background: #fff; font-size: 17px; color: #374151; cursor: pointer; }
@@ -130,38 +132,38 @@ $paymentBadgeColors = [
     .sidebar-close { background: none; border: none; font-size: 22px; line-height: 1; color: #6b7280; cursor: pointer; padding: 4px; }
     .sidebar-section-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af; padding: 14px 18px 6px; }
     .sidebar-link { display: block; padding: 11px 18px; font-size: 14px; font-weight: 600; color: #374151; text-decoration: none; }
-    .sidebar-link:hover { background: #f3f4f6; }
-    .sidebar-link.active { background: #111827; color: #fff; }
-    .sidebar-link.logout { margin-top: auto; color: #dc2626; border-top: 1px solid #f3f4f6; padding-top: 14px; }
+    .sidebar-link:hover { background: #edf1f5; }
+    .sidebar-link.active { background: #2f6b9a; color: #fff; }
+    .sidebar-link.logout { margin-top: auto; color: #dc2626; border-top: 1px solid #edf1f5; padding-top: 14px; }
 
     .wrap { max-width: 1200px; margin: 0 auto; padding: 28px; }
 
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
     .stat-card { background: #fff; border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 18px 20px; }
     .stat-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af; margin-bottom: 8px; }
-    .stat-value { font-size: 24px; font-weight: 800; color: #111827; }
-    .stat-value.orange { color: #f97316; }
+    .stat-value { font-size: 24px; font-weight: 800; color: #14283a; }
+    .stat-value.orange { color: #b3232a; }
 
     .panel { background: #fff; border: 1.5px solid #e5e7eb; border-radius: 14px; overflow: hidden; }
     .panel-head { padding: 18px 22px; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .panel-head h2 { font-size: 16px; font-weight: 800; }
     .search-box { position: relative; }
     .search-box input { padding: 9px 14px 9px 34px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 13px; outline: none; width: 240px; transition: border-color 0.2s; }
-    .search-box input:focus { border-color: #f97316; }
+    .search-box input:focus { border-color: #c0272d; }
     .search-box svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: #9ca3af; pointer-events: none; }
 
     .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 900px; }
     th { background: #f9fafb; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6b7280; padding: 12px 16px; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
-    td { padding: 14px 16px; border-bottom: 1px solid #f3f4f6; font-size: 13px; vertical-align: top; }
+    td { padding: 14px 16px; border-bottom: 1px solid #edf1f5; font-size: 13px; vertical-align: top; }
     tbody tr:hover { background: #fafafa; }
     tbody tr:last-child td { border-bottom: none; }
     .order-id { font-weight: 700; color: #6b7280; }
-    .cust-name { font-weight: 700; color: #111827; }
+    .cust-name { font-weight: 700; color: #14283a; }
     .cust-sub { font-size: 12px; color: #9ca3af; margin-top: 2px; }
     .addr { color: #6b7280; max-width: 220px; }
     .pay-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 100px; color: #fff; white-space: nowrap; }
-    .amount { font-weight: 800; color: #111827; }
+    .amount { font-weight: 800; color: #14283a; }
     .created { color: #9ca3af; font-size: 12px; white-space: nowrap; }
 
     .empty { text-align: center; padding: 64px 24px; color: #6b7280; }
@@ -175,6 +177,14 @@ $paymentBadgeColors = [
       .topbar-links { display: none; }
       .topbar { padding: 14px 16px; gap: 12px; }
     }
+  
+    /* 60-30-10: blue top bar */
+    .topbar { background: #102a43; border-bottom-color: #102a43; }
+    .topbar .logo-top, .topbar .topbar-title, .topbar .nav-link, .topbar .logout-link { color: #fff; }
+    .topbar .topbar-title, .topbar .nav-link { border-color: rgba(255,255,255,0.4); }
+    .topbar .nav-link:hover { background: rgba(255,255,255,0.15); }
+    .topbar .logo-bottom { color: #ff8a8d; }
+    .topbar .nav-link.active { background: #fff; color: #14283a; border-color: #fff; }
   </style>
 </head>
 <body>

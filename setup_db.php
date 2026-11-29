@@ -79,7 +79,7 @@ try {
     if ((int)$bannerCount['c'] === 0) {
         $conn->query("
             INSERT INTO banner_messages (message, sort_order) VALUES
-            ('🎉 Grand Opening — Up to 50% Off', 1),
+            ('🎉 Grand Opening: Up to 50% Off', 1),
             ('🚚 Delivery at Rs. 100 within Kathmandu', 2),
             ('💳 eSewa • Khalti • FonePay • COD', 3)
         ");

@@ -177,7 +177,6 @@ try {
         $pincode = trim((string)($input['pincode'] ?? ''));
         $paymentMethod = trim((string)($input['paymentMethod'] ?? ''));
         $items = $input['items'] ?? [];
-        $total = (float)($input['total'] ?? 0);
 
         if ($name === '' || $email === '' || $phone === '' || $address === '' || $city === '' || $state === '' || $pincode === '' || $paymentMethod === '') {
             throw new RuntimeException('Please complete all shipping and payment details.');
@@ -195,6 +194,14 @@ try {
             throw new RuntimeException('Your cart is empty.');
         }
 
+        require_once __DIR__ . '/order_items.php';
+        $products = [];
+        $result = $conn->query('SELECT id, name, price, image, category FROM products');
+        while ($row = $result->fetch_assoc()) {
+            $products[(int)$row['id']] = $row;
+        }
+        [$items, $total] = priceOrderItems($items, $products);
+
         $itemsJson = json_encode($items, JSON_UNESCAPED_SLASHES);
         $stmt = $conn->prepare('INSERT INTO orders (customer_name, email, phone, shipping_address, city, state, pincode, payment_method, items, total_amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
         $stmt->bind_param('sssssssssd', $name, $email, $phone, $address, $city, $state, $pincode, $paymentMethod, $itemsJson, $total);
@@ -205,7 +212,8 @@ try {
         sendJson([
             'success' => true,
             'message' => 'Order placed successfully.',
-            'orderId' => $stmt->insert_id
+            'orderId' => $stmt->insert_id,
+            'total' => $total
         ]);
         exit;
     }

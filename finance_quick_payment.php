@@ -52,7 +52,7 @@ $meta = $isOut
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title><?= e($meta['label']) ?> — Finance — ALL IN ONE ABROAD</title>
+  <title><?= e($meta['label']) ?> | Finance | ALL IN ONE ABROAD</title>
   <?php financeStyles(); ?>
 </head>
 <body>
@@ -74,7 +74,7 @@ $meta = $isOut
         <div class="field">
           <label class="field-label">Customer</label>
           <select name="customer_id" required>
-            <option value="">— Select a saved customer —</option>
+            <option value="">Select a saved customer</option>
             <?php foreach ($customers as $c): ?>
               <option value="<?= (int)$c['id'] ?>"><?= e($c['name']) ?><?= $c['phone'] ? ' (' . e($c['phone']) . ')' : '' ?></option>
             <?php endforeach; ?>

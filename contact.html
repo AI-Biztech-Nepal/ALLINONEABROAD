@@ -22,8 +22,8 @@
   <meta name="twitter:title" content="Contact Us | ALL IN ONE ABROAD"/>
   <meta name="twitter:description" content="Call, WhatsApp or email ALL IN ONE ABROAD. Our team is available 7 days a week to help with your orders."/>
   <meta name="twitter:image" content="https://allinoneabroad.com/images/home-hero.jpg"/>
-  <link rel="stylesheet" href="style.css?v=26"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=38"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     .contact-page { max-width: 800px; margin: 56px auto; padding: 0 32px; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
@@ -35,7 +35,7 @@
     .form-group { margin-bottom: 16px; }
     .form-group label { font-size: 12px; font-weight: 600; display: block; margin-bottom: 6px; }
     .form-group input, .form-group textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.2s; }
-    .form-group input:focus, .form-group textarea:focus { border-color: var(--orange); }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--blue); }
     .form-group textarea { resize: vertical; min-height: 110px; }
     @media(max-width:600px){.contact-grid{grid-template-columns:1fr;}}
     .contact-map { margin-top: 40px; }
@@ -43,7 +43,7 @@
   </style>
 </head>
 <body>
-<div class="announce-bar"><div class="announce-track"><span>🎉 Grand Opening — Up to 50% Off</span><span>🚚 Delivery at Rs. 100 within Kathmandu</span><span>🎉 Grand Opening — Up to 50% Off</span><span>🚚 Delivery at Rs. 100 within Kathmandu</span></div></div>
+<div class="announce-bar"><div class="announce-track"><span>🎉 Grand Opening: Up to 50% Off</span><span>🚚 Delivery at Rs. 100 within Kathmandu</span><span>🎉 Grand Opening: Up to 50% Off</span><span>🚚 Delivery at Rs. 100 within Kathmandu</span></div></div>
 <header class="site-header"><div class="header-inner"><a href="/" class="logo"><img src="allinonelogo.png?v=1" alt="ALL IN ONE ABROAD" class="logo-img"/></a><nav class="main-nav"><a href="shop.html?cat=luggage">Luggage</a><a href="shop.html?cat=kitchen">Kitchen</a><a href="shop.html?cat=appliances">Home Appliances</a><a href="shop.html">All Products</a></nav><div class="header-actions"><a href="login.html" class="btn-signin">Sign In</a></div></div></header>
 <div class="contact-page">
   <h1 class="section-title">Contact Us</h1>
@@ -51,7 +51,7 @@
   <div class="contact-grid">
     <div class="contact-info">
       <h3>Get in touch</h3>
-      <div class="c-item"><div><div class="c-item-label">📞 Phone / WhatsApp</div><div class="c-item-val">+977 9809497026</div></div></div>
+      <div class="c-item"><div><div class="c-item-label">📞 Phone / WhatsApp</div><div class="c-item-val"><a href="tel:+9779809497026">+977 9809497026</a></div></div></div>
       <div class="c-item"><div><div class="c-item-label">📧 Email</div><div class="c-item-val">luvkushgupta37@gmail.com</div></div></div>
       <div class="c-item"><div><div class="c-item-label">📍 Location</div><div class="c-item-val">Jorpati Chamunda Gate (Opposite of Prabhu Bank), Kathmandu, Nepal</div></div></div>
       <div class="c-item"><div><div class="c-item-label">🕐 Hours</div><div class="c-item-val">Mon–Sun, 9am – 8pm</div></div></div>
@@ -61,7 +61,9 @@
       <div class="form-group"><label>Your Name</label><input type="text" id="contactName" required placeholder="Rahul Sharma"/></div>
       <div class="form-group"><label>Email</label><input type="email" id="contactEmail" required placeholder="rahul@email.com"/></div>
       <div class="form-group"><label>Message</label><textarea id="contactMessage" required placeholder="How can we help you?"></textarea></div>
-      <button type="submit" class="btn-orange btn-full">Send Message</button>
+      <button type="submit" class="btn-orange btn-full">Send on WhatsApp</button>
+      <a href="tel:+9779809497026" class="btn-outline btn-full" style="margin-top:10px;">Call Us</a>
+      <p style="margin-top:10px;font-size:12px;color:var(--gray);text-align:center;">WhatsApp opens with your message ready. Press send there to reach us.</p>
     </form>
   </div>
   <div class="contact-map">
@@ -69,10 +71,10 @@
       src="https://www.google.com/maps?q=27.7217999,85.3711166&z=17&output=embed"
       width="100%" height="320" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy"
       referrerpolicy="no-referrer-when-downgrade" title="Our Location - Jorpati Chamunda Gate, Kathmandu"></iframe>
-    <a href="https://www.google.com/maps?q=27.7217999,85.3711166" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--orange);">Get Directions →</a>
+    <a href="https://www.google.com/maps?q=27.7217999,85.3711166" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--accent-text);">Get Directions →</a>
   </div>
 </div>
-<script src="main.js?v=17"></script>
+<script src="main.js?v=22"></script>
 <script>
 function handleContactSubmit(e) {
   e.preventDefault();
@@ -95,8 +97,10 @@ function handleContactSubmit(e) {
   }
 
   errorEl.style.display = 'none';
-  alert('Message sent! We will get back to you within 24 hours.');
-  document.getElementById('contactForm').reset();
+  const text = `Hello, I am ${name} (${email}).
+
+${message}`;
+  window.open('https://wa.me/9779809497026?text=' + encodeURIComponent(text), '_blank', 'noopener');
   return false;
 }
 </script>

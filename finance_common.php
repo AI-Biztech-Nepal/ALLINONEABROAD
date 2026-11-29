@@ -181,25 +181,26 @@ function financeTopbar(string $active): void
 function financeStyles(): void
 {
     ?>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
-      body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #111827; background: #f3f4f6; }
+      body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #14283a; background: #f7f8fa; }
 
       .topbar { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 16px 28px; display: flex; align-items: center; gap: 16px; }
       .logo { line-height: 1; }
       .logo-top { display: block; font-size: 9px; font-weight: 800; letter-spacing: 0.18em; color: #6b7280; text-transform: uppercase; }
-      .logo-bottom { display: block; font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: #f97316; margin-top: 2px; }
+      .logo-bottom { display: block; font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: #c0272d; margin-top: 2px; }
       .topbar-title { font-size: 14px; font-weight: 600; color: #6b7280; padding-left: 16px; border-left: 1px solid #e5e7eb; }
       .nav-link { font-size: 13px; font-weight: 600; color: #6b7280; padding: 8px 14px; border-radius: 8px; border: 1.5px solid #e5e7eb; transition: background 0.15s; text-decoration: none; }
-      .nav-link:hover { background: #f3f4f6; }
-      .nav-link.active { background: #111827; color: #fff; border-color: #111827; }
+      .nav-link:hover { background: #edf1f5; }
+      .nav-link.active { background: #2f6b9a; color: #fff; border-color: #14283a; }
       .logout-link { margin-left: auto; font-size: 13px; font-weight: 600; color: #6b7280; padding: 8px 14px; border-radius: 8px; border: 1.5px solid #e5e7eb; transition: background 0.15s; text-decoration: none; }
-      .logout-link:hover { background: #f3f4f6; }
+      .logout-link:hover { background: #edf1f5; }
 
       .finance-subnav { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 10px 28px; display: flex; gap: 8px; overflow-x: auto; }
       .fs-link { font-size: 13px; font-weight: 600; color: #6b7280; padding: 7px 14px; border-radius: 100px; border: 1.5px solid #e5e7eb; text-decoration: none; white-space: nowrap; transition: background 0.15s; }
-      .fs-link:hover { background: #f3f4f6; }
-      .fs-link.active { background: #f97316; color: #fff; border-color: #f97316; }
+      .fs-link:hover { background: #edf1f5; }
+      .fs-link.active { background: #c0272d; color: #fff; border-color: #c0272d; }
 
       .topbar-links { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
       .menu-btn { display: none; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; border: 1.5px solid #e5e7eb; background: #fff; font-size: 17px; color: #374151; cursor: pointer; }
@@ -212,9 +213,9 @@ function financeStyles(): void
       .sidebar-close { background: none; border: none; font-size: 22px; line-height: 1; color: #6b7280; cursor: pointer; padding: 4px; }
       .sidebar-section-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af; padding: 14px 18px 6px; }
       .sidebar-link { display: block; padding: 11px 18px; font-size: 14px; font-weight: 600; color: #374151; text-decoration: none; }
-      .sidebar-link:hover { background: #f3f4f6; }
-      .sidebar-link.active { background: #111827; color: #fff; }
-      .sidebar-link.logout { margin-top: auto; color: #dc2626; border-top: 1px solid #f3f4f6; padding-top: 14px; }
+      .sidebar-link:hover { background: #edf1f5; }
+      .sidebar-link.active { background: #2f6b9a; color: #fff; }
+      .sidebar-link.logout { margin-top: auto; color: #dc2626; border-top: 1px solid #edf1f5; padding-top: 14px; }
 
       .wrap { max-width: 1100px; margin: 0 auto; padding: 28px; }
       .wrap.narrow { max-width: 720px; }
@@ -230,14 +231,14 @@ function financeStyles(): void
       .tile { background: #fff; border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 16px 18px; text-decoration: none; display: block; transition: border-color 0.15s; }
       .tile:hover { border-color: #d1d5db; }
       .tile-label { font-size: 12px; font-weight: 700; color: #6b7280; margin-bottom: 6px; }
-      .tile-value { font-size: 18px; font-weight: 800; color: #111827; }
+      .tile-value { font-size: 18px; font-weight: 800; color: #14283a; }
       .tile.green { background: #ecfdf5; border-color: #a7f3d0; }
       .tile.green .tile-label { color: #047857; }
       .tile.green .tile-value { color: #047857; }
       .tile.red { background: #fef2f2; border-color: #fecaca; }
       .tile.red .tile-label { color: #dc2626; }
       .tile.red .tile-value { color: #dc2626; }
-      .tile.blue .tile-value { color: #2563eb; }
+      .tile.blue .tile-value { color: #2f6b9a; }
 
       .shortcut { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; background: #fff; border: 1.5px solid #e5e7eb; border-radius: 14px; text-decoration: none; text-align: center; }
       .shortcut:hover { border-color: #d1d5db; }
@@ -250,10 +251,10 @@ function financeStyles(): void
       .panel-body { padding: 20px; }
 
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; font-family: inherit; }
-      .btn-primary { background: #f97316; color: #fff; }
-      .btn-primary:hover { background: #ea6c0a; }
-      .btn-dark { background: #111827; color: #fff; }
-      .btn-dark:hover { background: #1f2937; }
+      .btn-primary { background: #c0272d; color: #fff; }
+      .btn-primary:hover { background: #9f1f25; }
+      .btn-dark { background: #2f6b9a; color: #fff; }
+      .btn-dark:hover { background: #2f6b9a; }
       .btn-outline { background: #fff; color: #374151; border-color: #d1d5db; }
       .btn-outline:hover { background: #f9fafb; }
       .btn-danger { background: #fff; color: #dc2626; border-color: #fecaca; }
@@ -268,9 +269,9 @@ function financeStyles(): void
 
       label.field-label { display: block; font-size: 12px; font-weight: 600; color: #6b7280; margin-bottom: 5px; }
       input[type=text], input[type=number], input[type=tel], input[type=date], input[type=search], input[type=password], select, textarea {
-        width: 100%; padding: 10px 12px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 13.5px; font-family: inherit; outline: none; transition: border-color 0.2s; background: #fff; color: #111827;
+        width: 100%; padding: 10px 12px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 13.5px; font-family: inherit; outline: none; transition: border-color 0.2s; background: #fff; color: #14283a;
       }
-      input:focus, select:focus, textarea:focus { border-color: #f97316; }
+      input:focus, select:focus, textarea:focus { border-color: #c0272d; }
       .field { margin-bottom: 14px; }
       .row { display: flex; gap: 10px; }
       .row > .field { flex: 1; margin-bottom: 14px; }
@@ -279,20 +280,20 @@ function financeStyles(): void
       .seg { display: flex; gap: 8px; margin-bottom: 14px; }
       .seg-btn { flex: 1; position: relative; text-align: center; padding: 9px; border-radius: 100px; border: 1.5px solid #e5e7eb; background: #fff; font-size: 12.5px; font-weight: 700; color: #6b7280; cursor: pointer; text-decoration: none; }
       .seg-btn input { position: absolute; opacity: 0; pointer-events: none; }
-      .seg-btn.active, .seg-btn:has(input:checked) { background: #f97316; color: #fff; border-color: #f97316; }
+      .seg-btn.active, .seg-btn:has(input:checked) { background: #c0272d; color: #fff; border-color: #c0272d; }
       .seg-btn.credit.active, .seg-btn.credit:has(input:checked) { background: #059669; border-color: #059669; }
       .seg-btn.debit.active, .seg-btn.debit:has(input:checked) { background: #dc2626; border-color: #dc2626; }
 
       table { width: 100%; border-collapse: collapse; }
       th { background: #f9fafb; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6b7280; padding: 11px 14px; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
-      td { padding: 12px 14px; border-bottom: 1px solid #f3f4f6; font-size: 13px; vertical-align: middle; }
+      td { padding: 12px 14px; border-bottom: 1px solid #edf1f5; font-size: 13px; vertical-align: middle; }
       tbody tr:hover { background: #fafafa; }
       tbody tr:last-child td { border-bottom: none; }
       .table-scroll { overflow-x: auto; }
 
       .badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 100px; color: #fff; white-space: nowrap; }
       .badge.sale { background: #059669; }
-      .badge.purchase { background: #2563eb; }
+      .badge.purchase { background: #2f6b9a; }
       .badge.expense { background: #dc2626; }
       .badge.credit { background: #059669; }
       .badge.debit { background: #dc2626; }
@@ -300,7 +301,7 @@ function financeStyles(): void
 
       .amt-green { color: #059669; font-weight: 800; }
       .amt-red { color: #dc2626; font-weight: 800; }
-      .amt-blue { color: #2563eb; font-weight: 800; }
+      .amt-blue { color: #2f6b9a; font-weight: 800; }
 
       .empty { text-align: center; padding: 56px 24px; color: #6b7280; }
       .empty-icon { font-size: 34px; margin-bottom: 10px; }
@@ -314,7 +315,7 @@ function financeStyles(): void
       .feed-icon.r { background: #fef2f2; }
       .feed-icon.b { background: #eff6ff; }
       .feed-main { flex: 1; min-width: 0; }
-      .feed-title { font-size: 13.5px; font-weight: 700; color: #111827; }
+      .feed-title { font-size: 13.5px; font-weight: 700; color: #14283a; }
       .feed-sub { font-size: 11.5px; color: #9ca3af; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .feed-amt { text-align: right; }
       .feed-account { font-size: 10px; color: #9ca3af; margin-top: 2px; }
@@ -324,16 +325,16 @@ function financeStyles(): void
       .item-row { border: 1.5px solid #e5e7eb; border-radius: 10px; background: #f9fafb; padding: 12px; margin-bottom: 10px; }
       .item-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 11.5px; font-weight: 700; color: #9ca3af; }
       .item-row-head a { color: #9ca3af; text-decoration: none; font-size: 15px; }
-      .item-amt { background: #f3f4f6; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: 700; color: #374151; }
+      .item-amt { background: #edf1f5; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: 700; color: #374151; }
 
       .card { background: #fff; border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
-      .balance-card { background: #111827; border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+      .balance-card { background: #2f6b9a; border-radius: 14px; padding: 20px; margin-bottom: 18px; }
       .balance-card .bc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af; }
       .balance-card .bc-value { font-size: 26px; font-weight: 800; margin-top: 4px; }
 
       .g-toggle { display: flex; gap: 8px; margin-bottom: 14px; }
       .g-btn { flex: 1; text-align: center; padding: 7px; border-radius: 100px; border: 1.5px solid #e5e7eb; background: #fff; font-size: 12px; font-weight: 700; color: #6b7280; cursor: pointer; }
-      .g-btn.active { background: #111827; color: #fff; border-color: #111827; }
+      .g-btn.active { background: #2f6b9a; color: #fff; border-color: #14283a; }
 
       .bars-wrap { }
       .bars-row { display: flex; align-items: flex-end; gap: 6px; height: 130px; }
@@ -343,13 +344,13 @@ function financeStyles(): void
       .bar-col:hover .bar { opacity: 0.8; }
       .bars-labels { display: flex; gap: 6px; margin-top: 6px; }
       .bars-labels span { flex: 1; text-align: center; font-size: 9.5px; color: #9ca3af; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .bar-caption { margin-top: 10px; display: inline-block; background: #111827; color: #fff; font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
+      .bar-caption { margin-top: 10px; display: inline-block; background: #2f6b9a; color: #fff; font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
       .chart-legend { display: flex; gap: 16px; margin-top: 10px; }
       .chart-legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #6b7280; }
       .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
       .suggest-list { border: 1.5px solid #e5e7eb; border-radius: 8px; background: #fff; margin-top: -8px; margin-bottom: 12px; max-height: 180px; overflow-y: auto; }
-      .suggest-list div { padding: 8px 12px; border-bottom: 1px solid #f3f4f6; cursor: pointer; font-size: 13px; }
+      .suggest-list div { padding: 8px 12px; border-bottom: 1px solid #edf1f5; cursor: pointer; font-size: 13px; }
       .suggest-list div:last-child { border-bottom: none; }
       .suggest-list div:hover { background: #f9fafb; }
 
@@ -361,7 +362,15 @@ function financeStyles(): void
         .topbar-links, .finance-subnav { display: none; }
         .topbar { padding: 14px 16px; gap: 12px; }
       }
-    </style>
+    
+    /* 60-30-10: blue top bar */
+    .topbar { background: #102a43; border-bottom-color: #102a43; }
+    .topbar .logo-top, .topbar .topbar-title, .topbar .nav-link, .topbar .logout-link { color: #fff; }
+    .topbar .topbar-title, .topbar .nav-link { border-color: rgba(255,255,255,0.4); }
+    .topbar .nav-link:hover { background: rgba(255,255,255,0.15); }
+    .topbar .logo-bottom { color: #ff8a8d; }
+    .topbar .nav-link.active { background: #fff; color: #14283a; border-color: #fff; }
+  </style>
     <?php
 }
 
@@ -424,7 +433,7 @@ function financeChartScript(): void
           col.appendChild(barIn);
           col.appendChild(barOut);
           col.addEventListener('click', function () {
-            showCaption(containerId, d.label + ' — In ' + fmtRs(d.inAmt) + ' · Out ' + fmtRs(d.outAmt));
+            showCaption(containerId, d.label + ': In ' + fmtRs(d.inAmt) + ' · Out ' + fmtRs(d.outAmt));
           });
           row.appendChild(col);
         });

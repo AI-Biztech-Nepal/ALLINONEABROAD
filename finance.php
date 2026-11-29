@@ -107,7 +107,7 @@ foreach ($cashflowCounts as $granularity => $count) {
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Finance — ALL IN ONE ABROAD</title>
+  <title>Finance | ALL IN ONE ABROAD</title>
   <?php financeStyles(); ?>
 </head>
 <body>
@@ -132,7 +132,7 @@ foreach ($cashflowCounts as $granularity => $count) {
       </a>
       <a href="finance_transactions.php?type=purchase" class="tile">
         <div class="tile-label">Purchase</div>
-        <div class="tile-value" style="color:#2563eb;"><?= fmtMoney($totals['purchase']) ?></div>
+        <div class="tile-value" style="color:#2f6b9a;"><?= fmtMoney($totals['purchase']) ?></div>
       </a>
       <a href="finance_transactions.php?type=expense" class="tile">
         <div class="tile-label">Expense</div>
@@ -140,7 +140,7 @@ foreach ($cashflowCounts as $granularity => $count) {
       </a>
       <a href="finance_transactions.php" class="tile">
         <div class="tile-label">Available Balance</div>
-        <div class="tile-value" style="color:<?= $availableBalance >= 0 ? '#2563eb' : '#dc2626' ?>;"><?= fmtMoney($availableBalance) ?></div>
+        <div class="tile-value" style="color:<?= $availableBalance >= 0 ? '#2f6b9a' : '#dc2626' ?>;"><?= fmtMoney($availableBalance) ?></div>
       </a>
     </div>
 

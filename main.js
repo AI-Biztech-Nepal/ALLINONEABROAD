@@ -434,7 +434,7 @@ function renderShop() {
     luggage: { t: 'Luggage & Bags', d: 'Trolleys, backpacks & sets built for international travel.' },
     kitchen: { t: 'Kitchen Essentials', d: 'Pressure cookers, induction cooktops, tiffins & masala dabbas.' },
     appliances: { t: 'Home Appliances', d: 'Small appliances and gadgets for your new home abroad.' },
-    all:     { t: 'All Products', d: 'Everything you need — luggage, kitchen and home appliances.' },
+    all:     { t: 'All Products', d: 'Everything you need: luggage, kitchen and home appliances.' },
   };
   if (titleEl) titleEl.textContent = q ? `Search results for "${q}"` : (catMap[cat]?.t || 'All Products');
   if (descEl) descEl.textContent = catMap[cat]?.d || '';
@@ -444,7 +444,7 @@ function renderShop() {
   // Active filter highlight
   document.querySelectorAll('[data-cat]').forEach(btn => {
     btn.style.fontWeight = btn.dataset.cat === cat ? '800' : '500';
-    btn.style.color = btn.dataset.cat === cat ? 'var(--orange)' : '';
+    btn.style.color = btn.dataset.cat === cat ? 'var(--accent-text)' : '';
   });
 }
 

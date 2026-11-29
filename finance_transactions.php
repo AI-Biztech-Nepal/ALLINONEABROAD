@@ -127,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formAction'] ?? '') === 's
         if (count($items) === 0) {
             $error = 'Add at least one item with a description, quantity, and rate.';
         } elseif ($grandTotal <= 0) {
-            $error = 'The grand total must be more than zero — check item amounts and discount/VAT.';
+            $error = 'The grand total must be more than zero, check item amounts and discount/VAT.';
         } else {
             $itemsJson = json_encode($items);
             $params = [
@@ -282,7 +282,7 @@ foreach ($categories as $cat) {
 
 $typeMeta = [
     'sale' => ['label' => 'Sale', 'icon' => '📈', 'class' => 'g', 'color' => '#059669'],
-    'purchase' => ['label' => 'Purchase', 'icon' => '🛒', 'class' => 'b', 'color' => '#2563eb'],
+    'purchase' => ['label' => 'Purchase', 'icon' => '🛒', 'class' => 'b', 'color' => '#2f6b9a'],
     'expense' => ['label' => 'Expense', 'icon' => '🧾', 'class' => 'r', 'color' => '#dc2626'],
 ];
 ?>
@@ -291,12 +291,13 @@ $typeMeta = [
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Transactions — Finance — ALL IN ONE ABROAD</title>
+  <title>Transactions | Finance | ALL IN ONE ABROAD</title>
   <?php financeStyles(); ?>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     .type-tabs { display: flex; gap: 8px; }
     .type-tab { font-size: 12.5px; font-weight: 700; color: #6b7280; padding: 7px 14px; border-radius: 100px; border: 1.5px solid #e5e7eb; text-decoration: none; }
-    .type-tab.active { background: #f97316; color: #fff; border-color: #f97316; }
+    .type-tab.active { background: #c0272d; color: #fff; border-color: #c0272d; }
   </style>
 </head>
 <body>
@@ -389,13 +390,13 @@ $typeMeta = [
               </div>
             <?php endforeach; ?>
           </div>
-          <a href="#" id="addItemBtn" style="display:inline-block;margin-bottom:14px;font-size:12.5px;font-weight:700;color:#ea580c;text-decoration:none;">+ Add item</a>
+          <a href="#" id="addItemBtn" style="display:inline-block;margin-bottom:14px;font-size:12.5px;font-weight:700;color:#b3232a;text-decoration:none;">+ Add item</a>
 
-          <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid #f3f4f6;margin-bottom:10px;font-size:12.5px;color:#6b7280;">
+          <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid #edf1f5;margin-bottom:10px;font-size:12.5px;color:#6b7280;">
             <span>Subtotal</span><span id="subtotalDisplay" style="font-weight:700;color:#374151;">Rs. 0</span>
           </div>
           <details <?= ($editingTx && ((float)$editingTx['discount_amount'] > 0 || (float)$editingTx['vat_amount'] > 0)) ? 'open' : '' ?> style="margin-bottom:14px;">
-            <summary style="font-size:12.5px;font-weight:700;color:#ea580c;cursor:pointer;">+ Add discount / VAT</summary>
+            <summary style="font-size:12.5px;font-weight:700;color:#b3232a;cursor:pointer;">+ Add discount / VAT</summary>
             <div class="row" style="margin-top:10px;">
               <div class="field"><label class="field-label">Discount</label><input type="number" step="0.01" name="discount_amount" id="discountInput" value="<?= e((string)($editingTx['discount_amount'] ?? 0)) ?>"/></div>
               <div class="field"><label class="field-label">VAT</label><input type="number" step="0.01" name="vat_amount" id="vatInput" value="<?= e((string)($editingTx['vat_amount'] ?? 0)) ?>"/></div>
@@ -535,7 +536,7 @@ $typeMeta = [
   <script>
     var trendDatasets = <?= json_encode($trendDatasets) ?>;
     var isNet = <?= $filter === 'all' ? 'true' : 'false' ?>;
-    var trendColor = <?= json_encode($typeMeta[$filter]['color'] ?? '#2563EB') ?>;
+    var trendColor = <?= json_encode($typeMeta[$filter]['color'] ?? '#2f6b9a') ?>;
     if (document.getElementById('trend-chart')) {
       if (isNet) {
         renderNetBars('trend-chart', trendDatasets.month);

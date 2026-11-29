@@ -47,7 +47,7 @@ while ($row = $res->fetch_assoc()) {
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Bank Accounts — Finance — ALL IN ONE ABROAD</title>
+  <title>Bank Accounts | Finance | ALL IN ONE ABROAD</title>
   <?php financeStyles(); ?>
 </head>
 <body>
@@ -60,7 +60,7 @@ while ($row = $res->fetch_assoc()) {
     </div>
 
     <p class="hint" style="margin-bottom:16px;">
-      Add every bank account your business uses — each one then shows up as an option (alongside Cash) when recording
+      Add every bank account your business uses; each one then shows up as an option (alongside Cash) when recording
       a Sale, Purchase, or Expense, so you can track cash-in-hand and each bank's balance separately.
     </p>
 
@@ -71,7 +71,7 @@ while ($row = $res->fetch_assoc()) {
     </form>
 
     <div class="feed-row">
-      <div class="feed-icon" style="background:#f3f4f6;">💵</div>
+      <div class="feed-icon" style="background:#edf1f5;">💵</div>
       <div class="feed-main"><div class="feed-title">Cash</div></div>
       <div class="hint">Always available</div>
     </div>
@@ -79,7 +79,7 @@ while ($row = $res->fetch_assoc()) {
     <?php if (count($accounts) === 0): ?>
       <div class="empty">
         <div class="empty-icon">🏦</div>
-        <p>No bank accounts yet — add one above.</p>
+        <p>No bank accounts yet, add one above.</p>
       </div>
     <?php else: ?>
       <?php foreach ($accounts as $acc): ?>

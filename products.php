@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formAction'] ?? '') === 'a
     } elseif ($_FILES['imageFile']['error'] !== UPLOAD_ERR_OK) {
         $error = 'Image upload failed. Please try again.';
     } elseif ($_FILES['imageFile']['size'] > $maxBytes) {
-        $error = 'Image is too large — please keep it under 5MB.';
+        $error = 'Image is too large, please keep it under 5MB.';
     } else {
         $ext = strtolower((string)pathinfo($_FILES['imageFile']['name'], PATHINFO_EXTENSION));
         $imageInfo = @getimagesize($_FILES['imageFile']['tmp_name']);
@@ -177,7 +177,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['stockFile'])) {
                         $pieceType = in_array($pieceType, ['set', 'single'], true) ? $pieceType : null;
 
                         if ($name === '' || !in_array($category, $allowedCategories, true) || $price === null || $price <= 0 || $stock === null || $stock < 0 || $image === '') {
-                            $results['errors'][] = "Row $rowNum ($name): invalid or missing value — check name, category (luggage/kitchen/appliances), price, stock, and image.";
+                            $results['errors'][] = "Row $rowNum ($name): invalid or missing value, check name, category (luggage/kitchen/appliances), price, stock, and image.";
                             continue;
                         }
 
@@ -221,19 +221,20 @@ if ($result) {
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Manage Products — ALL IN ONE ABROAD</title>
+  <title>Manage Products | ALL IN ONE ABROAD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #111827; background: #f3f4f6; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #14283a; background: #f7f8fa; }
 
     .topbar { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 16px 28px; display: flex; align-items: center; gap: 16px; }
     .logo { line-height: 1; }
     .logo-top { display: block; font-size: 9px; font-weight: 800; letter-spacing: 0.18em; color: #6b7280; text-transform: uppercase; }
-    .logo-bottom { display: block; font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: #f97316; margin-top: 2px; }
+    .logo-bottom { display: block; font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: #c0272d; margin-top: 2px; }
     .topbar-title { font-size: 14px; font-weight: 600; color: #6b7280; padding-left: 16px; border-left: 1px solid #e5e7eb; }
     .nav-link { font-size: 13px; font-weight: 600; color: #6b7280; padding: 8px 14px; border-radius: 8px; border: 1.5px solid #e5e7eb; transition: background 0.15s; text-decoration: none; }
-    .nav-link:hover { background: #f3f4f6; }
-    .nav-link.active { background: #111827; color: #fff; border-color: #111827; }
+    .nav-link:hover { background: #edf1f5; }
+    .nav-link.active { background: #2f6b9a; color: #fff; border-color: #14283a; }
     .logout-link { margin-left: auto; }
 
     .topbar-links { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
@@ -247,9 +248,9 @@ if ($result) {
     .sidebar-close { background: none; border: none; font-size: 22px; line-height: 1; color: #6b7280; cursor: pointer; padding: 4px; }
     .sidebar-section-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af; padding: 14px 18px 6px; }
     .sidebar-link { display: block; padding: 11px 18px; font-size: 14px; font-weight: 600; color: #374151; text-decoration: none; }
-    .sidebar-link:hover { background: #f3f4f6; }
-    .sidebar-link.active { background: #111827; color: #fff; }
-    .sidebar-link.logout { margin-top: auto; color: #dc2626; border-top: 1px solid #f3f4f6; padding-top: 14px; }
+    .sidebar-link:hover { background: #edf1f5; }
+    .sidebar-link.active { background: #2f6b9a; color: #fff; }
+    .sidebar-link.logout { margin-top: auto; color: #dc2626; border-top: 1px solid #edf1f5; padding-top: 14px; }
 
     .wrap { max-width: 1100px; margin: 0 auto; padding: 28px; }
 
@@ -260,21 +261,21 @@ if ($result) {
 
     .upload-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     input[type="file"] { font-size: 13px; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; background: #f97316; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; transition: background 0.15s; text-decoration: none; }
-    .btn:hover { background: #ea6c0a; }
-    .btn-outline { background: transparent; color: #111827; border: 1.5px solid #e5e7eb; }
-    .btn-outline:hover { background: #f3f4f6; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; background: #c0272d; color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; transition: background 0.15s; text-decoration: none; }
+    .btn:hover { background: #9f1f25; }
+    .btn-outline { background: transparent; color: #14283a; border: 1.5px solid #e5e7eb; }
+    .btn-outline:hover { background: #edf1f5; }
     .btn-danger { background: transparent; color: #dc2626; border: 1.5px solid #fecaca; padding: 6px 12px; font-size: 12px; }
     .btn-danger:hover { background: #fef2f2; }
 
     .help-text { font-size: 12.5px; color: #6b7280; margin-top: 14px; line-height: 1.7; }
-    .help-text code { background: #f3f4f6; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+    .help-text code { background: #edf1f5; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-group { margin-bottom: 14px; }
-    .form-group label { font-size: 12px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: #14283a; display: block; margin-bottom: 6px; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 13px; font-family: inherit; outline: none; transition: border-color 0.2s; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #f97316; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #c0272d; }
     .form-group textarea { resize: vertical; min-height: 60px; }
     .alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
     .alert-success { background: #dcfce7; color: #16a34a; }
@@ -284,7 +285,7 @@ if ($result) {
     .summary { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 14px; }
     .summary-item { font-size: 13px; font-weight: 700; }
     .summary-item.added { color: #16a34a; }
-    .summary-item.updated { color: #2563eb; }
+    .summary-item.updated { color: #2f6b9a; }
     .summary-item.errors { color: #dc2626; }
     .error-list { background: #fef2f2; border-radius: 8px; padding: 12px 16px; font-size: 12.5px; color: #991b1b; max-height: 200px; overflow-y: auto; }
     .error-list li { margin-bottom: 4px; }
@@ -292,15 +293,15 @@ if ($result) {
     .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 700px; }
     th { background: #f9fafb; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6b7280; padding: 12px 16px; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
-    td { padding: 12px 16px; border-bottom: 1px solid #f3f4f6; font-size: 13px; vertical-align: middle; }
+    td { padding: 12px 16px; border-bottom: 1px solid #edf1f5; font-size: 13px; vertical-align: middle; }
     tbody tr:hover { background: #fafafa; }
     tbody tr:last-child td { border-bottom: none; }
-    .prod-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; background: #f3f4f6; }
+    .prod-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; background: #edf1f5; }
     .prod-name-cell { display: flex; align-items: center; gap: 10px; }
-    .cat-pill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 100px; background: #f3f4f6; color: #6b7280; }
+    .cat-pill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 100px; background: #edf1f5; color: #6b7280; }
     .stock-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 100px; }
     .stock-ok { background: #dcfce7; color: #16a34a; }
-    .stock-low { background: #fef3c7; color: #b45309; }
+    .stock-low { background: #fdecec; color: #b3232a; }
     .stock-out { background: #fee2e2; color: #dc2626; }
     .type-pill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 100px; }
     .type-set { background: #ede9fe; color: #6d28d9; }
@@ -315,6 +316,14 @@ if ($result) {
       .topbar-links { display: none; }
       .topbar { padding: 14px 16px; gap: 12px; }
     }
+  
+    /* 60-30-10: blue top bar */
+    .topbar { background: #102a43; border-bottom-color: #102a43; }
+    .topbar .logo-top, .topbar .topbar-title, .topbar .nav-link, .topbar .logout-link { color: #fff; }
+    .topbar .topbar-title, .topbar .nav-link { border-color: rgba(255,255,255,0.4); }
+    .topbar .nav-link:hover { background: rgba(255,255,255,0.15); }
+    .topbar .logo-bottom { color: #ff8a8d; }
+    .topbar .nav-link.active { background: #fff; color: #14283a; border-color: #fff; }
   </style>
 </head>
 <body>
@@ -389,11 +398,11 @@ if ($result) {
         </form>
 
         <div class="help-text">
-          Upload a <code>.csv</code> file (export from Excel or Google Sheets as CSV — not <code>.xlsx</code>).<br/>
+          Upload a <code>.csv</code> file (export from Excel or Google Sheets as CSV, not <code>.xlsx</code>).<br/>
           Required columns: <code>name</code>, <code>category</code> (must be <code>luggage</code>, <code>kitchen</code>, or <code>appliances</code>), <code>price</code>, <code>stock</code>, <code>image</code>.<br/>
-          Optional columns: <code>original_price</code> (for showing a discount), <code>description</code>, <code>badge</code> (e.g. "Best Seller"), <code>rating</code> (1–5), <code>reviews</code>, <code>images</code> (extra gallery photos), <code>colors</code>, <code>country_of_origin</code>, <code>piece_type</code> (<code>set</code> or <code>single</code> — shown clearly to customers on the product page).<br/>
+          Optional columns: <code>original_price</code> (for showing a discount), <code>description</code>, <code>badge</code> (e.g. "Best Seller"), <code>rating</code> (1–5), <code>reviews</code>, <code>images</code> (extra gallery photos), <code>colors</code>, <code>country_of_origin</code>, <code>piece_type</code> (<code>set</code> or <code>single</code>, shown clearly to customers on the product page).<br/>
           For <code>image</code> and <code>images</code>, use either a filename already uploaded to <code>images/products/</code> (e.g. <code>my-photo.jpg</code>) or a full <code>https://</code> image URL. For <code>images</code> (extra gallery photos) and <code>colors</code>, separate multiple values with <code>|</code> (pipe), e.g. <code>photo2.jpg|photo3.jpg</code> or <code>Mint|Ocean Blue|Black</code>.<br/>
-          Re-uploading a spreadsheet updates existing products that match by name, and adds any new ones — nothing is deleted automatically.
+          Re-uploading a spreadsheet updates existing products that match by name, and adds any new ones; nothing is deleted automatically.
         </div>
       </div>
     </div>
@@ -440,7 +449,7 @@ if ($result) {
             </select>
           </div>
           <div class="form-group"><label>Description (optional)</label><textarea name="description" maxlength="255"></textarea></div>
-          <div class="form-group"><label>Product Image * (JPG, PNG, WEBP, or GIF — max 5MB)</label><input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.gif" required/></div>
+          <div class="form-group"><label>Product Image * (JPG, PNG, WEBP, or GIF, max 5MB)</label><input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.gif" required/></div>
           <div class="form-grid">
             <div class="form-group"><label>Extra Gallery Images (optional)</label><input type="text" name="images" placeholder="photo2.jpg|photo3.jpg"/></div>
             <div class="form-group"><label>Colors (optional)</label><input type="text" name="colors" placeholder="Mint|Ocean Blue|Black"/></div>
@@ -462,7 +471,7 @@ if ($result) {
         <?php endif; ?>
       </div>
       <?php if (empty($products)): ?>
-        <div class="empty">No products yet. Upload a spreadsheet above to add your first items — see the <a href="products_template.csv" download>CSV template</a> for the expected format.</div>
+        <div class="empty">No products yet. Upload a spreadsheet above to add your first items, see the <a href="products_template.csv" download>CSV template</a> for the expected format.</div>
       <?php else: ?>
       <div class="table-scroll">
         <table>
@@ -496,7 +505,7 @@ if ($result) {
                   <?php elseif ($p['piece_type'] === 'single'): ?>
                     <span class="type-pill type-single">Single Piece</span>
                   <?php else: ?>
-                    <span class="type-none">—</span>
+                    <span class="type-none">-</span>
                   <?php endif; ?>
                 </td>
                 <td>Rs. <?= number_format((float)$p['price'], 2) ?><?php if ($p['original_price']): ?> <span style="color:#9ca3af;text-decoration:line-through;font-size:12px;">Rs. <?= number_format((float)$p['original_price'], 2) ?></span><?php endif; ?></td>

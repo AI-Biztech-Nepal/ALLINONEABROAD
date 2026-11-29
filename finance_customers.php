@@ -50,7 +50,7 @@ $balances = financeCustomerBalances($conn);
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Customers — Finance — ALL IN ONE ABROAD</title>
+  <title>Customers | Finance | ALL IN ONE ABROAD</title>
   <?php financeStyles(); ?>
 </head>
 <body>

@@ -69,7 +69,7 @@ foreach ($chartCounts as $granularity => $count) {
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title><?= e($meta['title']) ?> — Finance — ALL IN ONE ABROAD</title>
+  <title><?= e($meta['title']) ?> | Finance | ALL IN ONE ABROAD</title>
   <?php financeStyles(); ?>
 </head>
 <body>

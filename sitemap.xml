@@ -6,4 +6,6 @@
   <url><loc>https://allinoneabroad.com/shop.html?cat=kitchen</loc><priority>0.8</priority></url>
   <url><loc>https://allinoneabroad.com/shop.html?cat=appliances</loc><priority>0.8</priority></url>
   <url><loc>https://allinoneabroad.com/contact.html</loc><priority>0.5</priority></url>
+  <url><loc>https://allinoneabroad.com/privacy.html</loc><priority>0.3</priority></url>
+  <url><loc>https://allinoneabroad.com/terms.html</loc><priority>0.3</priority></url>
 </urlset>

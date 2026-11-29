@@ -86,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($_FILES['popupImage']['error'] !== UPLOAD_ERR_OK) {
                 $popupError = 'Image upload failed. Please try again.';
             } elseif ($_FILES['popupImage']['size'] > $maxBytes) {
-                $popupError = 'Image is too large — please keep it under 5MB.';
+                $popupError = 'Image is too large, please keep it under 5MB.';
             } else {
                 $ext = strtolower((string)pathinfo($_FILES['popupImage']['name'], PATHINFO_EXTENSION));
                 $imageInfo = @getimagesize($_FILES['popupImage']['tmp_name']);
@@ -140,19 +140,20 @@ if ($result) {
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Manage Banner — ALL IN ONE ABROAD</title>
+  <title>Manage Banner | ALL IN ONE ABROAD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #111827; background: #f3f4f6; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #14283a; background: #f7f8fa; }
 
     .topbar { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 16px 28px; display: flex; align-items: center; gap: 16px; }
     .logo { line-height: 1; }
     .logo-top { display: block; font-size: 9px; font-weight: 800; letter-spacing: 0.18em; color: #6b7280; text-transform: uppercase; }
-    .logo-bottom { display: block; font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: #f97316; margin-top: 2px; }
+    .logo-bottom { display: block; font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: #c0272d; margin-top: 2px; }
     .topbar-title { font-size: 14px; font-weight: 600; color: #6b7280; padding-left: 16px; border-left: 1px solid #e5e7eb; }
     .nav-link { font-size: 13px; font-weight: 600; color: #6b7280; padding: 8px 14px; border-radius: 8px; border: 1.5px solid #e5e7eb; transition: background 0.15s; text-decoration: none; }
-    .nav-link:hover { background: #f3f4f6; }
-    .nav-link.active { background: #111827; color: #fff; border-color: #111827; }
+    .nav-link:hover { background: #edf1f5; }
+    .nav-link.active { background: #2f6b9a; color: #fff; border-color: #14283a; }
     .logout-link { margin-left: auto; }
 
     .topbar-links { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
@@ -166,9 +167,9 @@ if ($result) {
     .sidebar-close { background: none; border: none; font-size: 22px; line-height: 1; color: #6b7280; cursor: pointer; padding: 4px; }
     .sidebar-section-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af; padding: 14px 18px 6px; }
     .sidebar-link { display: block; padding: 11px 18px; font-size: 14px; font-weight: 600; color: #374151; text-decoration: none; }
-    .sidebar-link:hover { background: #f3f4f6; }
-    .sidebar-link.active { background: #111827; color: #fff; }
-    .sidebar-link.logout { margin-top: auto; color: #dc2626; border-top: 1px solid #f3f4f6; padding-top: 14px; }
+    .sidebar-link:hover { background: #edf1f5; }
+    .sidebar-link.active { background: #2f6b9a; color: #fff; }
+    .sidebar-link.logout { margin-top: auto; color: #dc2626; border-top: 1px solid #edf1f5; padding-top: 14px; }
 
     .wrap { max-width: 900px; margin: 0 auto; padding: 28px; }
 
@@ -177,24 +178,24 @@ if ($result) {
     .panel-head h2 { font-size: 16px; font-weight: 800; }
     .panel-body { padding: 22px; }
 
-    .btn { display: inline-flex; align-items: center; gap: 6px; background: #f97316; color: #fff; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; transition: background 0.15s; }
-    .btn:hover { background: #ea6c0a; }
-    .btn-outline { background: transparent; color: #111827; border: 1.5px solid #e5e7eb; }
-    .btn-outline:hover { background: #f3f4f6; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; background: #c0272d; color: #fff; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; transition: background 0.15s; }
+    .btn:hover { background: #9f1f25; }
+    .btn-outline { background: transparent; color: #14283a; border: 1.5px solid #e5e7eb; }
+    .btn-outline:hover { background: #edf1f5; }
     .btn-danger { background: transparent; color: #dc2626; border: 1.5px solid #fecaca; }
     .btn-danger:hover { background: #fef2f2; }
     .btn-icon { padding: 6px 10px; font-size: 12px; }
 
     .add-row { display: flex; gap: 10px; }
     .add-row input[type="text"] { flex: 1; padding: 10px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 13px; font-family: inherit; outline: none; }
-    .add-row input[type="text"]:focus { border-color: #f97316; }
+    .add-row input[type="text"]:focus { border-color: #c0272d; }
 
-    .msg-row { display: flex; align-items: center; gap: 10px; padding: 14px 22px; border-bottom: 1px solid #f3f4f6; }
+    .msg-row { display: flex; align-items: center; gap: 10px; padding: 14px 22px; border-bottom: 1px solid #edf1f5; }
     .msg-row:last-child { border-bottom: none; }
     .msg-row.inactive { opacity: 0.5; }
     .msg-text { flex: 1; }
     .msg-text input { width: 100%; padding: 8px 12px; border: 1.5px solid #e5e7eb; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
-    .msg-text input:focus { border-color: #f97316; }
+    .msg-text input:focus { border-color: #c0272d; }
     .msg-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .msg-actions form { display: inline; }
     .active-label { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #6b7280; white-space: nowrap; }
@@ -203,9 +204,9 @@ if ($result) {
     .empty { text-align: center; padding: 40px 24px; color: #6b7280; font-size: 13px; }
 
     .form-group { margin-bottom: 14px; }
-    .form-group label { font-size: 12px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: #14283a; display: block; margin-bottom: 6px; }
     .form-group input[type="text"], .form-group input[type="url"], .form-group input[type="file"] { width: 100%; padding: 9px 12px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 13px; font-family: inherit; outline: none; }
-    .form-group input:focus { border-color: #f97316; }
+    .form-group input:focus { border-color: #c0272d; }
     .popup-preview { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding: 12px; background: #f9fafb; border-radius: 10px; }
     .popup-preview img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; background: #e5e7eb; }
     .popup-preview .status { font-size: 12px; color: #6b7280; }
@@ -219,6 +220,14 @@ if ($result) {
       .topbar-links { display: none; }
       .topbar { padding: 14px 16px; gap: 12px; }
     }
+  
+    /* 60-30-10: blue top bar */
+    .topbar { background: #102a43; border-bottom-color: #102a43; }
+    .topbar .logo-top, .topbar .topbar-title, .topbar .nav-link, .topbar .logout-link { color: #fff; }
+    .topbar .topbar-title, .topbar .nav-link { border-color: rgba(255,255,255,0.4); }
+    .topbar .nav-link:hover { background: rgba(255,255,255,0.15); }
+    .topbar .logo-bottom { color: #ff8a8d; }
+    .topbar .nav-link.active { background: #fff; color: #14283a; border-color: #fff; }
   </style>
 </head>
 <body>
@@ -279,7 +288,7 @@ if ($result) {
           <div class="popup-preview">
             <img src="<?= htmlspecialchars($popup['image']) ?>" alt="Current popup banner"/>
             <div class="status">
-              Current image is <strong><?= $popup['enabled'] ? 'ON — showing to visitors' : 'OFF — hidden from visitors' ?></strong><?= $popup['link_url'] ? '<br/>Links to: ' . htmlspecialchars($popup['link_url']) : '' ?>
+              Current image is <strong><?= $popup['enabled'] ? 'ON: showing to visitors' : 'OFF: hidden from visitors' ?></strong><?= $popup['link_url'] ? '<br/>Links to: ' . htmlspecialchars($popup['link_url']) : '' ?>
             </div>
           </div>
         <?php endif; ?>
@@ -287,7 +296,7 @@ if ($result) {
         <form method="post" enctype="multipart/form-data">
           <input type="hidden" name="formAction" value="popup_save"/>
           <div class="form-group">
-            <label>Banner Image <?= ($popup && $popup['image']) ? '(optional — leave blank to keep current image)' : '(JPG, PNG, WEBP, or GIF — max 5MB)' ?></label>
+            <label>Banner Image <?= ($popup && $popup['image']) ? '(optional, leave blank to keep current image)' : '(JPG, PNG, WEBP, or GIF, max 5MB)' ?></label>
             <input type="file" name="popupImage" accept=".jpg,.jpeg,.png,.webp,.gif" <?= ($popup && $popup['image']) ? '' : 'required' ?>/>
           </div>
           <div class="form-group">
@@ -300,7 +309,7 @@ if ($result) {
         </form>
 
         <div class="help-text">
-          Shows once per visit as a closeable overlay when someone loads the site. Uncheck "Show this popup" to turn it off without losing the image — you can turn it back on later without re-uploading.
+          Shows once per visit as a closeable overlay when someone loads the site. Uncheck "Show this popup" to turn it off without losing the image; you can turn it back on later without re-uploading.
         </div>
       </div>
     </div>
@@ -312,7 +321,7 @@ if ($result) {
       <div class="panel-body">
         <form method="post" class="add-row">
           <input type="hidden" name="formAction" value="add"/>
-          <input type="text" name="message" maxlength="200" placeholder="e.g. 🎉 Diwali Sale — 30% Off Everything" required/>
+          <input type="text" name="message" maxlength="200" placeholder="e.g. 🎉 Diwali Sale: 30% Off Everything" required/>
           <button type="submit" class="btn">Add Message</button>
         </form>
         <div class="help-text">

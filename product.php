@@ -25,7 +25,7 @@ $canonicalUrl = $baseUrl . '/product.php?id=' . $id;
 
 if ($product) {
     $ogTitle = $product['name'];
-    $ogDescription = $product['description'] ?: ('Shop ' . $product['name'] . ' at ALL IN ONE ABROAD — quality luggage and kitchen essentials.');
+    $ogDescription = $product['description'] ?: ('Shop ' . $product['name'] . ' at ALL IN ONE ABROAD. Quality luggage and kitchen essentials.');
     $ogImage = preg_match('#^https?://#i', $product['image']) ? $product['image'] : $baseUrl . '/' . ltrim($product['image'], '/');
 }
 ?>
@@ -48,12 +48,12 @@ if ($product) {
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>"/>
   <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>"/>
   <?php endif; ?>
-  <link rel="stylesheet" href="style.css?v=26"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=38"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 </head>
 <body>
 
-<div class="announce-bar"><div class="announce-track"><span>🎉 Grand Opening — Up to 50% Off</span><span>🚚 Delivery at Rs. 100 within Kathmandu</span><span>💳 eSewa • Khalti • FonePay • COD</span><span>🎉 Grand Opening — Up to 50% Off</span><span>🚚 Delivery at Rs. 100 within Kathmandu</span><span>💳 eSewa • Khalti • FonePay • COD</span></div></div>
+<div class="announce-bar"><div class="announce-track"><span>🎉 Grand Opening: Up to 50% Off</span><span>🚚 Delivery at Rs. 100 within Kathmandu</span><span>💳 eSewa • Khalti • FonePay • COD</span><span>🎉 Grand Opening: Up to 50% Off</span><span>🚚 Delivery at Rs. 100 within Kathmandu</span><span>💳 eSewa • Khalti • FonePay • COD</span></div></div>
 
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
@@ -206,7 +206,7 @@ if ($product) {
         <span style="font-size:12px;color:var(--lgray);">Tax Inc.</span>
       </div>
       <?php if ($off > 0): ?>
-        <div class="pdp-orig">Rs. <?= number_format($orig, 2) ?> <span style="color:var(--orange);text-decoration:none;font-weight:700;">Save Rs. <?= number_format($orig - $price, 2) ?></span></div>
+        <div class="pdp-orig">Rs. <?= number_format($orig, 2) ?> <span style="color:var(--accent-text);text-decoration:none;font-weight:700;">Save Rs. <?= number_format($orig - $price, 2) ?></span></div>
       <?php endif; ?>
       <?php if ($countryOfOrigin !== ''): ?>
         <div style="font-size:13px;color:var(--gray);margin:10px 0;">Country of Origin: <strong style="color:var(--dark);"><?= htmlspecialchars($countryOfOrigin) ?></strong></div>
@@ -365,10 +365,10 @@ if ($product) {
       </div>
       <div class="footer-col"><h4>SHOP</h4><ul><li><a href="shop.html?cat=luggage">Luggage</a></li><li><a href="shop.html?cat=kitchen">Kitchen</a></li></ul></div>
       <div class="footer-col"><h4>SUPPORT</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li></ul></div>
-      <div class="footer-col"><h4>LEGAL</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+      <div class="footer-col"><h4>LEGAL</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
       <div class="footer-col"><h4>CONTACT</h4><ul><li class="footer-line">+977 9809497026</li><li class="footer-line">luvkushgupta37@gmail.com</li><li class="footer-line">Jorpati Chamunda Gate (Opp. Prabhu Bank), Kathmandu</li></ul></div>
     </div>
-    <div class="footer-bottom"><p class="footer-copy">© 2026 All In One Abroad. All rights reserved.</p><div class="payment-icons"><span class="pay-badge">eSewa</span><span class="pay-badge">Khalti</span><span class="pay-badge">FonePay</span><span class="pay-badge">COD</span><a href="orders.php" class="pay-badge admin-badge">Admin Login</a></div></div>
+    <div class="footer-bottom"><p class="footer-copy">© 2026 All In One Abroad. All rights reserved.</p><div class="payment-icons"><span class="pay-badge">eSewa</span><span class="pay-badge">Khalti</span><span class="pay-badge">FonePay</span><span class="pay-badge">COD</span></div></div>
   </div>
 </footer>
 
@@ -380,6 +380,6 @@ if ($product) {
 </aside>
 <div class="toast" id="toast"></div>
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-<script src="main.js?v=17"></script>
+<script src="main.js?v=22"></script>
 </body>
 </html>
