@@ -393,6 +393,10 @@ function renderProductCard(p) {
         ${off > 0 ? `<span class="prod-orig">Rs. ${p.orig.toLocaleString('en-IN')}</span>` : ''}
       </div>
       <button class="add-cart-btn" ${outOfStock ? 'disabled' : `onclick="addToCartById(${p.id})"`}>${outOfStock ? 'OUT OF STOCK' : 'ADD TO CART'}</button>
+      <div class="contact-btns">
+        <a class="contact-btn" href="https://wa.me/9779809497026" target="_blank" rel="noopener"><img src="images/whatsapp.svg" alt="" width="18" height="18"/>WhatsApp</a>
+        <a class="contact-btn" href="tel:+9779809497026"><img src="images/phone.svg" alt="" width="18" height="18"/>Call</a>
+      </div>
     </div>
   </div>`;
 }

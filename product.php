@@ -48,7 +48,7 @@ if ($product) {
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>"/>
   <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>"/>
   <?php endif; ?>
-  <link rel="stylesheet" href="style.css?v=38"/>
+  <link rel="stylesheet" href="style.css?v=39"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 </head>
 <body>
@@ -240,6 +240,10 @@ if ($product) {
         <?php else: ?>
           <button class="btn-orange btn-full" id="pdpAddBtn">ADD TO CART</button>
         <?php endif; ?>
+        <div class="contact-btns">
+          <a class="contact-btn" href="https://wa.me/9779809497026" target="_blank" rel="noopener"><img src="images/whatsapp.svg" alt="" width="18" height="18"/>WhatsApp</a>
+          <a class="contact-btn" href="tel:+9779809497026"><img src="images/phone.svg" alt="" width="18" height="18"/>Call</a>
+        </div>
         <a href="shop.html?cat=<?= urlencode($product['category']) ?>" class="btn-outline btn-full">← Back to <?= htmlspecialchars(ucfirst($product['category'])) ?></a>
       </div>
 
@@ -380,6 +384,6 @@ if ($product) {
 </aside>
 <div class="toast" id="toast"></div>
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-<script src="main.js?v=22"></script>
+<script src="main.js?v=23"></script>
 </body>
 </html>
