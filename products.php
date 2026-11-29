@@ -43,6 +43,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formAction'] ?? '') === 'c
     exit;
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formAction'] ?? '') === 'update_price') {
+    $id = (int)($_POST['id'] ?? 0);
+    $price = filter_var($_POST['price'] ?? '', FILTER_VALIDATE_FLOAT);
+    $origRaw = trim((string)($_POST['original_price'] ?? ''));
+    $orig = $origRaw === '' ? 0.0 : filter_var($origRaw, FILTER_VALIDATE_FLOAT);
+    // the old price is optional; when given it must be higher than the new one. 99999999 is the column's limit.
+    $valid = $id > 0 && $price !== false && $price > 0 && $price <= 99999999
+        && ($orig === 0.0 || ($orig !== false && $orig > $price && $orig <= 99999999));
+    if ($valid) {
+        $orig = $orig === 0.0 ? null : $orig;
+        $stmt = $conn->prepare('UPDATE products SET price = ?, original_price = ? WHERE id = ?');
+        $stmt->bind_param('ddi', $price, $orig, $id);
+        $valid = $stmt->execute();
+    }
+    header('Location: products.php?price=' . ($valid ? 'saved' : 'invalid') . '#catalog');
+    exit;
+}
+
 $addResult = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formAction'] ?? '') === 'add_product') {
@@ -209,7 +227,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['stockFile'])) {
 }
 
 $products = [];
-$result = $conn->query('SELECT id, name, category, price, original_price, stock, image, piece_type FROM products ORDER BY name ASC');
+$result = $conn->query('SELECT * FROM products ORDER BY name ASC');
 if ($result) {
     while ($row = $result->fetch_assoc()) {
         $products[] = $row;
@@ -307,6 +325,12 @@ if ($result) {
     .type-set { background: #ede9fe; color: #6d28d9; }
     .type-single { background: #e0f2fe; color: #0369a1; }
     .type-none { color: #9ca3af; font-size: 12px; }
+
+    .price-form { display: flex; align-items: flex-end; gap: 8px; }
+    .price-form label { display: block; font-size: 11px; font-weight: 600; color: #6b7280; }
+    .price-form input { display: block; width: 100px; margin-top: 3px; padding: 7px 8px; border: 1.5px solid #e5e7eb; border-radius: 8px; font: inherit; font-size: 13px; color: #14283a; }
+    .price-form .btn { padding: 8px 14px; }
+    .app-note { margin-top: 5px; font-size: 11.5px; color: #b3232a; }
 
     .empty { text-align: center; padding: 48px 24px; color: #6b7280; font-size: 13px; }
 
@@ -460,7 +484,7 @@ if ($result) {
       </div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="catalog">
       <div class="panel-head">
         <h2>Current Catalog (<?= count($products) ?>)</h2>
         <?php if ($products): ?>
@@ -470,6 +494,11 @@ if ($result) {
         </form>
         <?php endif; ?>
       </div>
+      <?php if (($_GET['price'] ?? '') === 'saved'): ?>
+        <div class="alert alert-success" role="status" style="margin:16px 22px;">Price saved.</div>
+      <?php elseif (($_GET['price'] ?? '') === 'invalid'): ?>
+        <div class="alert alert-error" role="alert" style="margin:16px 22px;">Price not saved. The price must be above 0, and the old price must be empty or higher than the price.</div>
+      <?php endif; ?>
       <?php if (empty($products)): ?>
         <div class="empty">No products yet. Upload a spreadsheet above to add your first items, see the <a href="products_template.csv" download>CSV template</a> for the expected format.</div>
       <?php else: ?>
@@ -508,7 +537,16 @@ if ($result) {
                     <span class="type-none">-</span>
                   <?php endif; ?>
                 </td>
-                <td>Rs. <?= number_format((float)$p['price'], 2) ?><?php if ($p['original_price']): ?> <span style="color:#9ca3af;text-decoration:line-through;font-size:12px;">Rs. <?= number_format((float)$p['original_price'], 2) ?></span><?php endif; ?></td>
+                <td>
+                  <form method="post" class="price-form">
+                    <input type="hidden" name="formAction" value="update_price"/>
+                    <input type="hidden" name="id" value="<?= (int)$p['id'] ?>"/>
+                    <label>Price <input type="number" name="price" min="0.01" step="0.01" value="<?= htmlspecialchars((string)$p['price']) ?>" required/></label>
+                    <label>Old price <input type="number" name="original_price" min="0" step="0.01" value="<?= htmlspecialchars((string)($p['original_price'] ?? '')) ?>" placeholder="none"/></label>
+                    <button type="submit" class="btn">Save</button>
+                  </form>
+                  <?php if (!empty($p['app_id'])): ?><div class="app-note">From the Finance app. Its next sync replaces this price.</div><?php endif; ?>
+                </td>
                 <td><span class="stock-pill <?= $stockClass ?>"><?= $stock ?> in stock</span></td>
                 <td>
                   <form method="post" onsubmit="return confirm('Remove this product from the catalog?');">
