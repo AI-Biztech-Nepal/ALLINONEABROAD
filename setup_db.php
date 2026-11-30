@@ -64,6 +64,9 @@ try {
     if (!$columnExists($conn, 'products', 'piece_type')) {
         $conn->query("ALTER TABLE products ADD COLUMN piece_type VARCHAR(10) NULL AFTER country_of_origin");
     }
+    if (!$columnExists($conn, 'products', 'app_id')) {  // the Auto Stock Manager's id for a product (sync_product.php)
+        $conn->query('ALTER TABLE products ADD COLUMN app_id CHAR(36) NULL, ADD UNIQUE KEY uniq_app_id (app_id)');
+    }
 
     $conn->query("
         CREATE TABLE IF NOT EXISTS banner_messages (

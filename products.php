@@ -545,7 +545,7 @@ if ($result) {
                     <label>Old price <input type="number" name="original_price" min="0" step="0.01" value="<?= htmlspecialchars((string)($p['original_price'] ?? '')) ?>" placeholder="none"/></label>
                     <button type="submit" class="btn">Save</button>
                   </form>
-                  <?php if (!empty($p['app_id'])): ?><div class="app-note">From the Finance app. Its next sync replaces this price.</div><?php endif; ?>
+                  <?php if (!empty($p['app_id'])): ?><div class="app-note">From Auto Stock Manager. Its next sync replaces this price.</div><?php endif; ?>
                 </td>
                 <td><span class="stock-pill <?= $stockClass ?>"><?= $stock ?> in stock</span></td>
                 <td>

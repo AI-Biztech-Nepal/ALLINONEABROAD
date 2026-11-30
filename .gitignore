@@ -1,1 +1,4 @@
 config.local.php
+
+# photos uploaded by the Auto Stock Manager (sync_product.php); ignored so a deploy cleanup keeps them
+images/products/aio_*
