@@ -529,3 +529,16 @@ async function handleLogout() {
   } catch (err) {}
   window.location.href = '/';
 }
+
+// Website visits, shown in AIBIZTECH under Website > Visits
+(function () {
+  if (navigator.webdriver) return;
+  var id;
+  try { id = localStorage.getItem('vid'); } catch (e) {}
+  if (!id) id = Date.now() + '-' + Math.random().toString(16).slice(2);
+  try { localStorage.setItem('vid', id); } catch (e) {}
+  var path = location.pathname, pid = new URLSearchParams(location.search).get('id');
+  if (/^[0-9]+$/.test(pid || '')) path += '/' + pid;
+  navigator.sendBeacon('https://app.attendance-nepal.com/api/public/visit/a7c41e9d3b5f4082b6e19c7d20f84a53',
+    JSON.stringify({ visitor_id: id, path: path, referrer: document.referrer }));
+})();
