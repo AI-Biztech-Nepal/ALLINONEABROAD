@@ -1,7 +1,28 @@
 User-agent: *
+User-agent: Googlebot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+# The storefront loads products and banners from these read-only calls; crawlers need them to render pages.
+Allow: /api.php?action=products
+Allow: /api.php?action=banner_messages
+Allow: /api.php?action=popup_banner
 Disallow: /login.html
 Disallow: /register.html
 Disallow: /checkout.html
-Disallow: /*.php$
+Disallow: /wishlist.html
+Disallow: /finance
+Disallow: /api.php
 Disallow: /config
+Disallow: /setup_db.php
+Disallow: /orders.php
+Disallow: /order_items
+Disallow: /sync_product.php
+Disallow: /products.php
+Disallow: /banner.php
+Disallow: /settings.local.json
+
 Sitemap: https://allinoneabroad.com/sitemap.xml

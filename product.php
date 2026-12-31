@@ -18,15 +18,46 @@ if (!$product) {
     http_response_code(404);
 }
 
-$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-$host = $_SERVER['HTTP_HOST'] ?? '';
-$baseUrl = $scheme . '://' . $host;
+// Fixed production domain: canonicals must not follow whatever Host header was sent.
+$baseUrl = 'https://allinoneabroad.com';
 $canonicalUrl = $baseUrl . '/product.php?id=' . $id;
 
+$pageTitle = 'Product not found | ALL IN ONE ABROAD';
+
 if ($product) {
-    $ogTitle = $product['name'];
-    $ogDescription = $product['description'] ?: ('Shop ' . $product['name'] . ' at ALL IN ONE ABROAD. Quality luggage and kitchen essentials.');
-    $ogImage = preg_match('#^https?://#i', $product['image']) ? $product['image'] : $baseUrl . '/' . ltrim($product['image'], '/');
+    $pageTitle = $product['name'] . ' Price in Nepal | ALL IN ONE ABROAD';
+    $summary = trim((string)$product['description']);
+    $metaDescription = 'Buy ' . $product['name'] . ' in Kathmandu for Rs. ' . number_format((float)$product['price']) . '. Delivery Rs. 100 within Kathmandu. eSewa, Khalti, FonePay or COD.';
+    $imagePath = (string)$product['image'];
+    $ogImage = preg_match('#^https?://#i', $imagePath) ? $imagePath : $baseUrl . '/' . str_replace(' ', '%20', ltrim($imagePath, '/'));
+    $categoryName = ucfirst($product['category']);
+    $jsonLd = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Product',
+                'name' => $product['name'],
+                'image' => $ogImage,
+                'description' => $summary !== '' ? $summary : $metaDescription,
+                'category' => $categoryName,
+                'offers' => [
+                    '@type' => 'Offer',
+                    'url' => $canonicalUrl,
+                    'priceCurrency' => 'NPR',
+                    'price' => number_format((float)$product['price'], 2, '.', ''),
+                    'availability' => 'https://schema.org/' . ((int)$product['stock'] > 0 ? 'InStock' : 'OutOfStock'),
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . '/'],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => $categoryName, 'item' => $baseUrl . '/shop.html?cat=' . urlencode($product['category'])],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $product['name'], 'item' => $canonicalUrl],
+                ],
+            ],
+        ],
+    ];
 }
 ?>
 <!DOCTYPE html>
@@ -34,19 +65,28 @@ if ($product) {
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ALL IN ONE ABROAD</title>
+  <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=1"/>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=1"/>
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=1"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1"/>
   <?php if ($product): ?>
-  <meta property="og:type" content="website"/>
+  <meta name="description" content="<?= htmlspecialchars($metaDescription) ?>"/>
+  <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>"/>
+  <meta property="og:type" content="product"/>
   <meta property="og:site_name" content="ALL IN ONE ABROAD"/>
-  <meta property="og:title" content="<?= htmlspecialchars($ogTitle) ?>"/>
-  <meta property="og:description" content="<?= htmlspecialchars($ogDescription) ?>"/>
+  <meta property="og:locale" content="en_NP"/>
+  <meta property="og:title" content="<?= htmlspecialchars($pageTitle) ?>"/>
+  <meta property="og:description" content="<?= htmlspecialchars($metaDescription) ?>"/>
   <meta property="og:image" content="<?= htmlspecialchars($ogImage) ?>"/>
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>"/>
-  <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="<?= htmlspecialchars($pageTitle) ?>"/>
+  <meta name="twitter:description" content="<?= htmlspecialchars($metaDescription) ?>"/>
+  <meta name="twitter:image" content="<?= htmlspecialchars($ogImage) ?>"/>
+  <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
+  <?php else: ?>
+  <meta name="robots" content="noindex"/>
   <?php endif; ?>
   <link rel="stylesheet" href="style.css?v=39"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -139,7 +179,7 @@ if ($product) {
         <div class="pdp-thumbs">
           <?php foreach ($galleryImages as $i => $img): ?>
             <div class="pdp-thumb<?= $i === 0 ? ' active' : '' ?>" onclick="pdpSetImage(this)">
-              <img src="<?= htmlspecialchars(imgUrl($img)) ?>" alt="" onerror="handleImgError(this)"/>
+              <img src="<?= htmlspecialchars(imgUrl($img)) ?>" alt="<?= htmlspecialchars($product['name'] . ' view ' . ($i + 1)) ?>" onerror="handleImgError(this)"/>
             </div>
           <?php endforeach; ?>
         </div>
@@ -368,9 +408,9 @@ if ($product) {
         </div>
       </div>
       <div class="footer-col"><h4>SHOP</h4><ul><li><a href="shop.html?cat=luggage">Luggage</a></li><li><a href="shop.html?cat=kitchen">Kitchen</a></li></ul></div>
-      <div class="footer-col"><h4>SUPPORT</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>SUPPORT</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
       <div class="footer-col"><h4>LEGAL</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
-      <div class="footer-col"><h4>CONTACT</h4><ul><li class="footer-line">+977 9809497026</li><li class="footer-line">luvkushgupta37@gmail.com</li><li class="footer-line">Jorpati Chamunda Gate (Opp. Prabhu Bank), Kathmandu</li></ul></div>
+      <div class="footer-col"><h4>CONTACT</h4><ul><li class="footer-line">+977 9809497026</li><li class="footer-line">luvkushgupta37@gmail.com</li><li class="footer-line">Jorpati Chamunda Gate (Opp. Prabhu Bank), Boudha, Kathmandu</li></ul></div>
     </div>
     <div class="footer-bottom"><p class="footer-copy">© 2026 All In One Abroad. All rights reserved.</p><div class="payment-icons"><span class="pay-badge">eSewa</span><span class="pay-badge">Khalti</span><span class="pay-badge">FonePay</span><span class="pay-badge">COD</span></div></div>
   </div>
